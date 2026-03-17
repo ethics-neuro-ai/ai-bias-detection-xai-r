@@ -1,0 +1,53 @@
+
+> cat("=== Test Accuracy ===\n")
+=== Test Accuracy ===
+
+> cat(round(accuracy,4), "\n\n")
+0.8103 
+
+
+> cat("=== Gender Bias ===\n")
+=== Gender Bias ===
+
+> print(gender_bias)
+# A tibble: 2 × 3
+  gender accuracy positive_rate
+  <fct>     <dbl>         <dbl>
+1 Female    0.887        0.0161
+2 Male      0.772        0.245 
+
+> cat("\n=== Race Bias ===\n")
+
+=== Race Bias ===
+
+> print(race_bias)
+# A tibble: 5 × 3
+  race               accuracy positive_rate
+  <fct>                 <dbl>         <dbl>
+1 Amer-Indian-Eskimo    0.848        0.0303
+2 Asian-Pac-Islander    0.802        0.237 
+3 Black                 0.893        0.05  
+4 Other                 0.882        0.0735
+5 White                 0.800        0.182 
+
+> cat("\n=== Feature Importance ===\n")
+
+=== Feature Importance ===
+
+> print(importance_values)
+               MeanDecreaseGini
+age                   1320.8444
+workclass              348.1279
+education             1196.0557
+gender                 359.5494
+race                   144.6066
+hours_per_week         745.3748
+
+> cat("\n=== Top Features for Partial Dependence ===\n")
+
+=== Top Features for Partial Dependence ===
+
+> print(top_features)
+[1] "age"            "education"      "hours_per_week"
+
+> sink()
